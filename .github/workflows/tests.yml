@@ -124,7 +124,7 @@ jobs:
       with:
         persist-credentials: false
 
-    - uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+    - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
       with:
         advanced-security: false
 
@@ -191,4 +191,4 @@ jobs:
     permissions:
       issues: write
     steps:
-    - uses: drivendataorg/failed-build-issue-action@940568ce50eeef3f31a920614cefcc6102d2f930 # v1.3.0
+    - uses: drivendataorg/failed-build-issue-action@20c082d7b8ad9e32464211b83fe07b1175164335 # v1.4.0
