@@ -19,6 +19,7 @@ jobs:
   tests:
     name: Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     outputs:
@@ -82,6 +83,7 @@ jobs:
   check-dist:
     name: Check dist/
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -118,6 +120,7 @@ jobs:
   zizmor:
     name: Zizmor audit
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -133,6 +136,7 @@ jobs:
     name: Dependency review
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -145,6 +149,7 @@ jobs:
     if: always()
     needs: [tests, check-dist, zizmor, dependency-review]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
     - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
       with:
@@ -156,6 +161,7 @@ jobs:
     needs: tests
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write # Push to the badges branch
     steps:
@@ -189,6 +195,7 @@ jobs:
     needs: [tests, check-dist, zizmor, coverage-badge]
     if: failure() && (github.event_name == 'push' || github.event_name == 'schedule')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       issues: write
     steps:
